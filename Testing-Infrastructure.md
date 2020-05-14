@@ -12,7 +12,13 @@ These live hubs for testing are currently hosted on EC2 instances on AWS. If you
 
 Hub URL: http://15.223.57.48/
 
+### Installed packages
+* [nbgitpuller](https://github.com/jupyterhub/nbgitpuller)
+
 ## Grading hub (nbgrader installed)
 
 Hub URL: http://15.222.4.138/
+
+### Installed packages
+* [nbgrader](https://nbgrader.readthedocs.io/en/stable/)
 
