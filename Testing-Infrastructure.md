@@ -12,6 +12,8 @@ These live hubs for testing are currently hosted on EC2 instances on AWS. If you
 
 Hub URL: http://15.223.57.48/
 
+Note that you cannot directly log in via the URL above; you'll have to go through Canvas in order to authenticate and log into the server.
+
 ### Installed packages
 * [nbgitpuller](https://github.com/jupyterhub/nbgitpuller)
 
