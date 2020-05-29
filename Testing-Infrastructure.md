@@ -10,7 +10,7 @@ These live hubs for testing are currently hosted on EC2 instances on AWS. If you
 
 ## Hub with LTI Authentication
 
-Hub URL: http://35.182.244.83/
+Hub URL: http://35.183.155.80
 
 Infrastructure URL: https://canvas.instructure.com/login/canvas **(use this to login)**
 
