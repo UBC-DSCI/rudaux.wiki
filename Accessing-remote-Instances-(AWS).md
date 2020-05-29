@@ -1,7 +1,7 @@
 There will often be times when you need to log into a remote instance that is hosting your Jupyterhub. These instructions should demystify some of that process.
 
 ## Requirements
-* The private key of the machine you're attempting to access (should be a file ending in `.pem`)
+* The private key of the machine you're attempting to access (should be a file ending in `.pem`)`
 
 ## Process
 
