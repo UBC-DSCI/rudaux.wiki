@@ -21,7 +21,7 @@ Note that you cannot directly log in via the URL above; you'll have to go throug
 
 ## Grading hub (nbgrader installed)
 
-Hub URL: http://35.182.214.226
+Hub URL: http://35.183.133.187
 
 ### Installed packages/extensions
 * [nbgrader](https://nbgrader.readthedocs.io/en/stable/)
