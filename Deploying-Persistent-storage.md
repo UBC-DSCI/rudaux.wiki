@@ -6,6 +6,13 @@ The following steps summarize how to deploy persistent storage on a server that 
 
 3- install zfs using `sudo apt install zfsutils-linux`
 
+4- add a user called `jupyter` using:
+
+```
+sudo useradd -g 9999 jupyter
+sudo chown -R 9999:9999 /tank/home/dsci100
+```
+
 4- Edit the file `/opt/tljh/config/jupyterhub_config.d/jupyterhub_config.py` to include the following lines
 ```
 def create_fs_hook(spawner):
@@ -80,6 +87,7 @@ main "${@:-}"
 ```
 PrivateDevices=no
 ProtectedKernelModules=no
+Type=simple
 ```
 7- Make sure all Docker containers are stopped and removed when testing for persistent storage... Test this via `sudo docker ps -a`
 
