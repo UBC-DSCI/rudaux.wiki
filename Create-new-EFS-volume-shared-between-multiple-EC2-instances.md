@@ -7,9 +7,9 @@ This page is documenting the steps taken to create and mount EFS on two or more 
 `sudo apt-get install nfs-common` (ubuntu)
 `sudo yum install -y nfs-utils`
 - Create a new EFS folder in the home directory using
-`sudo mkdir EFS`
+`sudo mkdir efs`
 - Mount your file system using 
-`sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport fs-f0e16a1d.efs.ca-central-1.amazonaws.com:/ EFS`
+`sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport fs-f0e16a1d.efs.ca-central-1.amazonaws.com:/ efs`
 - Do the last 3 steps for both the grading and student servers.
 
 # Modifying the jupyterhub_config.py and zfs_homedir.sh files
