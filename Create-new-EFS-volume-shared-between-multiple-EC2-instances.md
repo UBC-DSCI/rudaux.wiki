@@ -14,7 +14,7 @@ This page is documenting the steps taken to create and mount EFS on two or more 
 
 # Modifying the jupyterhub_config.py and zfs_homedir.sh files
 
-jupyterhub_config.py
+`/srv/jupyterhub/jupyterhub_config.py`
 ```
 import os
 import subprocess
