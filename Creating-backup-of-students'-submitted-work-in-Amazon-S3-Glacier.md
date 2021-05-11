@@ -66,3 +66,6 @@
      ```bash
      aws glacier describe-vault --account-id $ACCOUNTID --vault-name $VAULT
      ```
+
+
+Useful resources: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-glacier.html
