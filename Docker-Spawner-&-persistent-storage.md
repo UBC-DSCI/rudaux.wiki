@@ -1,4 +1,4 @@
-The following steps summarize how to deploy persistent storage on a server that has Jubyterhub (TLJH) installed.
+The following steps summarize how to use the Docker Spawner & deploy persistent storage on a server that has Jubyterhub (TLJH) installed.
 
 1- Create a new storage device on AWS by creating a new volume and attaching it to the instance.
 
