@@ -63,9 +63,14 @@
      ```
      This command will return a tree hash, copy and store it in an environment variable $TREEHASH.
 9. Finally, send the tree hash to AWS for confirmation. 
-     ```bash
-     aws glacier describe-vault --account-id $ACCOUNTID --vault-name $VAULT
-     ```
+```bash
+aws glacier complete-multipart-upload --checksum $THREEHASH --archive-size file_size --upload-id $UPLOADID --account-id - --vault-name $VAULT
+```
+10. You can check the status of the vault
+```bash
+aws glacier describe-vault --account-id $ACCOUNTID --vault-name $VAULT
+```
+but note that it might take up to 24 hours to update.
 
 
 Useful resources: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-glacier.html
