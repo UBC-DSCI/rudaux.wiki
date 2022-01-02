@@ -1,5 +1,7 @@
 1. First, let's install what we need:
+
     - Zip: `sudo yum install zip unzip`
+        
     - Amazon cli: 
         ```bash 
         curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
@@ -32,9 +34,9 @@
 4. Create the AWS vault. You can do this via console or using the command line 
      - OBS 1: make sure you are creating the vault in the Canada region (if you defined the Canada region in the configuration of CLI, it should be fine -- but check it!); 
      - OBS 2: change the term and course name of the command below (I suggest you store the vault name in an environment variable `VAULT` -- although I use the name we used for stat201, for convention)
-     - OBS 3: I am assuming your client-id is saved in an environment variable `CLIENTID`
+     - OBS 3: I am assuming your client-id is saved in an environment variable `ACCOUNTID`
      ```bash
-     aws glacier create-vault --account-id $CLIENTID --vault-name 2020W2-stat-201
+     aws glacier create-vault --account-id $ACCOUNTID --vault-name 2020W2-stat-201
      ``` 
 5. Although we will use the multipart function of aws-cli, we will be using only one part. However, this part must cover the file size, which needs to be a power of 2. Find the power of 2 that is larger than your file size (obs: you can check the byte size of your file with `du -b`, e.g., `du -b stat-201-2020W2`.
      - For example, for stat-201:
@@ -58,13 +60,13 @@
      ```
 8. We need to obtain the hash for the file, as AWS wants to check the file was uploaded ok. We are going to use python this. Open python3
      ```python
-     import botocore
-     botocore.utils.calculate_tree_hash(open("stat-201-2020W2.zip", "rb"))
+     "from botocore.utils import calculate_tree_hash
+     calculate_tree_hash(open("stat-201-2020W2.zip", "rb"))
      ```
      This command will return a tree hash, copy and store it in an environment variable $TREEHASH.
 9. Finally, send the tree hash to AWS for confirmation. 
 ```bash
-aws glacier complete-multipart-upload --checksum $THREEHASH --archive-size file_size --upload-id $UPLOADID --account-id - --vault-name $VAULT
+aws glacier complete-multipart-upload --checksum $TREEHASH --archive-size file_size --upload-id $UPLOADID --account-id - --vault-name $VAULT
 ```
 10. You can check the status of the vault
 ```bash
